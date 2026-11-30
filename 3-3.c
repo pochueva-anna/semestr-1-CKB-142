@@ -59,7 +59,7 @@ int main()
     checkStep(step);
     checkEpsilon(e);
 
-    for (double x = xbegin; x <= xend + DBL_EPSILON; x += step)
+    for (double x = xbegin; x < xend + step - DBL_EPSILON; x += step)
     {
         printf("x = %f cos(x) = %lf sum = %lf\n", x, cos(x), sumE(x, e));
     }
@@ -82,7 +82,7 @@ void checkSegment(const double xbegin, const double xend)
 {
     if (xbegin >= xend - DBL_EPSILON)
     {
-        printf("Error, segment begin have to be less or equal segment end");
+        printf("Error, segment begin have to be less segment end");
         exit(1);
     }
 }
@@ -112,8 +112,8 @@ double getCoef(const double x, const int n)
 
 double sumE(const double x, const double e)
 {
-    double a = 1;
-    double result = 0;
+    double a = 1.0;
+    double result = 0.0;
     for (int n = 0; fabs(result - cos(x)) >= e + DBL_EPSILON; n++)
     {
         result += a;
@@ -122,4 +122,6 @@ double sumE(const double x, const double e)
 
     return result;
 }
+
+
 
